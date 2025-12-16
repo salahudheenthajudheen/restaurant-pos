@@ -1,0 +1,9 @@
+export { LoginPage } from './Login';
+export { DashboardPage } from './Dashboard';
+export { OrdersPage } from './Orders';
+export { TablesPage } from './Tables';
+export { KitchenPage } from './Kitchen';
+export { ReportsPage } from './Reports';
+export { MorePage } from './More';
+export { InventoryPage } from './Inventory';
+export { ReservationsPage } from './Reservations';

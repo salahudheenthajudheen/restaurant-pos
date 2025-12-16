@@ -1,0 +1,397 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   Global Styles for Restaurant POS
+   ============================================ */
+
+:root {
+  /* Color scheme variables - using actual hex values from tailwind config */
+  --color-bg: #fafafa;
+  /* surface.50 */
+  --color-surface: #ffffff;
+  /* white */
+  --color-text: #18181b;
+  /* surface.900 */
+  --color-text-muted: #71717a;
+  /* surface.500 */
+  --color-border: #e4e4e7;
+  /* surface.200 */
+
+  /* Touch target sizes */
+  --touch-target-min: 44px;
+  --touch-target-lg: 56px;
+
+  /* Safe areas for notched devices */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+}
+
+.dark {
+  --color-bg: #09090b;
+  /* surface.950 */
+  --color-surface: #18181b;
+  /* surface.900 */
+  --color-text: #fafafa;
+  /* surface.50 */
+  --color-text-muted: #a1a1aa;
+  /* surface.400 */
+  --color-border: #3f3f46;
+  /* surface.700 */
+}
+
+/* Base styles */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-surface-50 text-surface-900 dark:bg-surface-950 dark:text-surface-50;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ============================================
+   Component Utilities
+   ============================================ */
+
+@layer components {
+
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-white/80 dark:bg-surface-900/80 backdrop-blur-md;
+  }
+
+  .glass-strong {
+    @apply bg-white/95 dark:bg-surface-900/95 backdrop-blur-xl;
+  }
+
+  /* Touch-friendly button base */
+  .btn-touch {
+    @apply min-h-touch min-w-touch flex items-center justify-center;
+    @apply transition-all duration-200 active:scale-95;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white dark:bg-surface-800 rounded-2xl shadow-soft;
+    @apply border border-surface-100 dark:border-surface-700;
+  }
+
+  .card-hover {
+    @apply bg-white dark:bg-surface-800 rounded-2xl shadow-soft;
+    @apply border border-surface-100 dark:border-surface-700;
+    @apply hover:shadow-soft-lg hover:border-surface-200 dark:hover:border-surface-600;
+    @apply transition-all duration-200;
+  }
+
+  /* Status indicators */
+  .status-available {
+    @apply bg-status-available text-white;
+  }
+
+  .status-occupied {
+    @apply bg-status-occupied text-white;
+  }
+
+  .status-reserved {
+    @apply bg-status-reserved text-white;
+  }
+
+  .status-attention {
+    @apply bg-status-attention text-white;
+  }
+
+  /* Order status badges */
+  .order-pending {
+    @apply bg-order-pending/10 text-order-pending border border-order-pending/20;
+  }
+
+  .order-preparing {
+    @apply bg-order-preparing/10 text-order-preparing border border-order-preparing/20;
+  }
+
+  .order-ready {
+    @apply bg-order-ready/10 text-order-ready border border-order-ready/20;
+  }
+
+  .order-served {
+    @apply bg-order-served/10 text-order-served border border-order-served/20;
+  }
+
+  /* Input styles */
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl;
+    @apply bg-surface-100 dark:bg-surface-800;
+    @apply border border-surface-200 dark:border-surface-700;
+    @apply text-surface-900 dark:text-surface-50;
+    @apply placeholder:text-surface-400 dark:placeholder:text-surface-500;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500;
+    @apply transition-all duration-200;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.surface.300') transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-surface-300 dark:bg-surface-600 rounded-full;
+  }
+
+  /* POS-specific layouts */
+  .pos-grid {
+    @apply grid gap-4;
+    @apply grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6;
+  }
+
+  .pos-sidebar {
+    @apply fixed top-0 left-0 h-full w-64;
+    @apply bg-white dark:bg-surface-900 border-r border-surface-200 dark:border-surface-700;
+    @apply transform transition-transform duration-300;
+  }
+
+  .pos-main {
+    @apply min-h-screen;
+    padding-top: var(--safe-area-top);
+    padding-bottom: var(--safe-area-bottom);
+  }
+
+  /* Bottom navigation for mobile */
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 z-50;
+    @apply bg-white/95 dark:bg-surface-900/95 backdrop-blur-xl border-t border-surface-200 dark:border-surface-700;
+    @apply flex items-center justify-around;
+    @apply h-16;
+    padding-bottom: var(--safe-area-bottom);
+  }
+
+  .bottom-nav-item {
+    @apply flex flex-col items-center justify-center gap-1;
+    @apply min-w-touch min-h-touch;
+    @apply text-surface-500 dark:text-surface-400;
+    @apply transition-colors duration-200;
+  }
+
+  .bottom-nav-item.active {
+    @apply text-primary-600 dark:text-primary-400;
+  }
+
+  /* Floating action button */
+  .fab {
+    @apply fixed z-50;
+    @apply w-14 h-14 rounded-full;
+    @apply bg-primary-600 text-white shadow-glow;
+    @apply flex items-center justify-center;
+    @apply active:scale-95 transition-all duration-200;
+    right: 20px;
+    bottom: calc(80px + var(--safe-area-bottom));
+  }
+
+  /* Menu item card */
+  .menu-item-card {
+    @apply bg-white dark:bg-surface-800 rounded-2xl shadow-soft;
+    @apply border border-surface-100 dark:border-surface-700;
+    @apply hover:shadow-soft-lg hover:border-surface-200 dark:hover:border-surface-600;
+    @apply transition-all duration-200 p-3 cursor-pointer;
+    @apply flex flex-col gap-2;
+  }
+
+  .menu-item-card.selected {
+    @apply ring-2 ring-primary-500 border-primary-500;
+  }
+
+  /* Kitchen order card */
+  .kitchen-order-card {
+    @apply bg-white dark:bg-surface-800 rounded-2xl shadow-soft;
+    @apply border border-surface-100 dark:border-surface-700;
+    @apply p-4 border-l-4;
+  }
+
+  .kitchen-order-card.normal {
+    @apply border-l-surface-400;
+  }
+
+  .kitchen-order-card.rush {
+    @apply border-l-order-pending;
+  }
+
+  .kitchen-order-card.vip {
+    @apply border-l-status-attention;
+  }
+
+  .kitchen-order-card.overdue {
+    @apply border-l-status-occupied animate-pulse-soft;
+  }
+
+  /* Table card */
+  .table-card {
+    @apply rounded-xl p-4 cursor-pointer;
+    @apply flex flex-col items-center justify-center;
+    @apply transition-all duration-200 active:scale-95;
+    @apply min-h-[100px];
+  }
+
+  .table-card.available {
+    @apply bg-status-available/10 border-2 border-status-available/30;
+    @apply hover:bg-status-available/20;
+  }
+
+  .table-card.occupied {
+    @apply bg-status-occupied/10 border-2 border-status-occupied/30;
+    @apply hover:bg-status-occupied/20;
+  }
+
+  .table-card.reserved {
+    @apply bg-status-reserved/10 border-2 border-status-reserved/30;
+    @apply hover:bg-status-reserved/20;
+  }
+
+  .table-card.needs-attention {
+    @apply bg-status-attention/10 border-2 border-status-attention/30;
+    @apply hover:bg-status-attention/20 animate-pulse-soft;
+  }
+}
+
+/* ============================================
+   Responsive Utilities
+   ============================================ */
+
+@layer utilities {
+
+  /* Safe area padding */
+  .safe-top {
+    padding-top: var(--safe-area-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: var(--safe-area-bottom);
+  }
+
+  .safe-left {
+    padding-left: var(--safe-area-left);
+  }
+
+  .safe-right {
+    padding-right: var(--safe-area-right);
+  }
+
+  /* Truncate text */
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Touch manipulation */
+  .touch-pan-x {
+    touch-action: pan-x;
+  }
+
+  .touch-pan-y {
+    touch-action: pan-y;
+  }
+
+  /* Prevent text selection on touch devices */
+  .select-none-touch {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Price formatting */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  @apply bg-surface-200 dark:bg-surface-700 rounded;
+  background: linear-gradient(90deg,
+      theme('colors.surface.200') 25%,
+      theme('colors.surface.100') 37%,
+      theme('colors.surface.200') 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .skeleton {
+  background: linear-gradient(90deg,
+      theme('colors.surface.700') 25%,
+      theme('colors.surface.600') 37%,
+      theme('colors.surface.700') 63%);
+  background-size: 200% 100%;
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    @apply bg-white text-black;
+  }
+
+  .card {
+    @apply border border-gray-300 shadow-none;
+  }
+}
