@@ -1,10 +1,12 @@
 import { type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { useDeviceType } from '@/hooks/useDeviceType';
+import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { Sidebar } from './Sidebar';
 import { TopNav } from './TopNav';
 import { BottomNav } from './BottomNav';
 import { ToastContainer } from '@/components/common/Toast';
+import { InstallPrompt, KeyboardShortcutsHelp } from '@/components/common';
 
 interface MainLayoutProps {
     children: ReactNode;
@@ -12,6 +14,9 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
     const { type: deviceType } = useDeviceType();
+
+    // Initialize global keyboard shortcuts
+    useKeyboardShortcuts();
 
     return (
         <div className="flex min-h-screen bg-surface-50 dark:bg-surface-950">
@@ -44,6 +49,12 @@ export function MainLayout({ children }: MainLayoutProps) {
 
             {/* Toast notifications */}
             <ToastContainer />
+
+            {/* PWA install prompt */}
+            <InstallPrompt />
+
+            {/* Keyboard shortcuts help (desktop only) */}
+            <KeyboardShortcutsHelp />
         </div>
     );
 }
